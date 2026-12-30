@@ -1,0 +1,24 @@
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* House palette */
+  --color-ivory: #f4efe5;
+  --color-navy: #263b52;
+  --color-rose: #b9949c;
+  --color-gold: #b49a68;
+  --color-mocha: #77645a;
+  --color-pearl: #dcd8cc;
+
+  /* Derived tones: lighter paper, deeper ink, and gold for text on navy */
+  --color-vellum: #fbf8f1;
+  --color-ink: #1b2b3d;
+  --color-gilt: #dcc697;
+
+  --font-display: 'Cormorant Garamond Variable', Garamond, 'Times New Roman', serif;
+  --font-body: 'Lora Variable', Georgia, serif;
+  --font-label: 'Jost Variable', 'Century Gothic', sans-serif;
+
+  --ease-estate: cubic-bezier(0.22, 0.8, 0.3, 1);
+}
