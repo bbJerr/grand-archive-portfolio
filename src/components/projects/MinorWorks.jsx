@@ -1,14 +1,20 @@
 import SectionHeading from '../common/SectionHeading'
+import GoldenRose from '../secrets/GoldenRose'
+import Perch from '../secrets/Perch'
 
 const linkStyle =
   'inline-flex min-h-11 items-center underline decoration-gold underline-offset-4 hover:decoration-navy'
 
 export default function MinorWorks({ works }) {
   return (
-    <section className="bg-pearl px-6 py-20 md:px-10">
+    <section className="relative bg-pearl px-6 py-20 md:px-10">
+      <GoldenRose id="projects" className="top-5 right-[7%]" />
       <div className="mx-auto max-w-4xl">
         <SectionHeading lead="Slimmer volumes from earlier in the collection.">Minor Works</SectionHeading>
-        <ul className="mt-10 border-t border-gold">
+        <div className="relative mt-10 max-md:hidden">
+          <Perch name="shelf" className="top-0 right-24" />
+        </div>
+        <ul className="border-t border-gold max-md:mt-10">
           {works.map(({ title, summary, technologies, cloth, live, repo }) => (
             <li key={title} className="flex gap-6 border-b border-gold py-6">
               <span

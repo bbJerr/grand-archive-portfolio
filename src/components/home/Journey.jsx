@@ -2,6 +2,7 @@ import { chapters } from '../../data/journey'
 import FloralDivider from '../common/FloralDivider'
 import Reveal from '../common/Reveal'
 import SectionHeading from '../common/SectionHeading'
+import GoldenRose from '../secrets/GoldenRose'
 
 const HALF = Math.ceil(chapters.length / 2)
 const PAGES = [chapters.slice(0, HALF), chapters.slice(HALF)]
@@ -40,6 +41,7 @@ export default function Journey() {
               </ol>
             ))}
           </div>
+          <GoldenRose id="home" className="top-5 right-5 md:top-7 md:right-7" />
         </div>
       </Reveal>
     </section>

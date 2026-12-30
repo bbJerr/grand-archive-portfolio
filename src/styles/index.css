@@ -260,6 +260,84 @@
     background: #40607f;
   }
 
+  /* The Estate Guardian. Ledges sit at 69.8% of her height. */
+  .perch {
+    width: 7.5rem;
+    translate: 0 -69.8%;
+  }
+  @media (width >= 48rem) {
+    .perch {
+      width: 9rem;
+    }
+  }
+  /* Painted railings: 92 and 93 units up in artwork that scales to cover. */
+  .balcony-rail,
+  .terrace-rail {
+    translate: 0 30.2%;
+  }
+  .balcony-rail {
+    bottom: max(5.75vw, 15.33%);
+  }
+  .terrace-rail {
+    bottom: max(5.8vw, (100% - 5rem) * 0.1033);
+  }
+  .cat-bubble {
+    position: absolute;
+    bottom: calc(100% + 0.5rem);
+    width: 13.5rem;
+    padding: 0.7rem 1rem;
+    background: var(--color-vellum);
+    color: var(--color-navy);
+    border: 1px solid var(--color-gold);
+    border-radius: 0.9rem;
+    font-family: var(--font-label);
+    line-height: 1.45;
+    text-align: center;
+    box-shadow: 0 10px 22px -10px rgb(10 18 28 / 0.6);
+    animation: leaf-settle 0.35s var(--ease-estate);
+  }
+
+  .rose-note {
+    box-shadow:
+      inset 0 0 0 8px var(--color-vellum),
+      inset 0 0 0 9px var(--color-gold),
+      0 26px 50px -18px rgb(10 18 28 / 0.7);
+    transition:
+      opacity 0.3s,
+      scale 0.4s var(--ease-estate),
+      display 0.3s allow-discrete,
+      overlay 0.3s allow-discrete;
+    opacity: 0;
+    scale: 0.94;
+  }
+  .rose-note::backdrop {
+    background: rgb(27 43 61 / 0.35);
+  }
+  .rose-note:popover-open {
+    opacity: 1;
+    scale: 1;
+  }
+  @starting-style {
+    .rose-note:popover-open {
+      opacity: 0;
+      scale: 0.94;
+    }
+  }
+
+  .cat-tail {
+    transform-origin: 205px 100px;
+    animation: cat-tail 4s ease-in-out infinite;
+  }
+  .cat-breath {
+    transform-origin: 148px 122px;
+    animation: cat-breath 3.6s ease-in-out infinite;
+  }
+  .cat-eye {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: cat-blink 5.5s infinite;
+  }
+
   .opening-crest {
     animation: opening-crest 2.4s ease-in-out infinite;
   }
@@ -329,6 +407,29 @@
   100% {
     opacity: 0;
     transform: translate(-13vw, 96svh) rotate(390deg) rotateY(400deg);
+  }
+}
+
+@keyframes cat-tail {
+  50% {
+    transform: rotate(-9deg);
+  }
+}
+
+@keyframes cat-breath {
+  50% {
+    transform: scaleY(1.025);
+  }
+}
+
+@keyframes cat-blink {
+  0%,
+  94%,
+  100% {
+    transform: none;
+  }
+  97% {
+    transform: scaleY(0.08);
   }
 }
 

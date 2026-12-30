@@ -4,6 +4,8 @@ import observatory from '../assets/images/observatory.svg'
 import HouseCrest from '../components/common/HouseCrest'
 import Reveal from '../components/common/Reveal'
 import SectionHeading from '../components/common/SectionHeading'
+import GoldenRose from '../components/secrets/GoldenRose'
+import Perch from '../components/secrets/Perch'
 import { education } from '../data/education'
 import { disciplines, practisedIn } from '../data/skills'
 import { usePageMeta } from '../hooks/usePageMeta'
@@ -83,10 +85,11 @@ export default function Academy() {
           Academy
           <span className="mt-4 block font-label text-lg font-normal">Skills &amp; Education</span>
         </h1>
+        <Perch name="balcony" className="balcony-rail right-[12%] md:right-[4%]" />
       </header>
 
       <section className="px-4 py-16 md:px-10 md:py-24" aria-labelledby="education">
-        <Reveal className="mx-auto max-w-5xl border border-gold bg-vellum px-6 py-12 shadow-[inset_0_0_0_7px_#fbf8f1,inset_0_0_0_8px_rgb(180_154_104/0.55),0_26px_44px_-30px_rgb(38_59_82/0.7)] sm:px-14 md:grid md:grid-cols-[auto_1fr] md:items-center md:gap-14">
+        <Reveal className="relative mx-auto max-w-5xl border border-gold bg-vellum px-6 py-12 shadow-[inset_0_0_0_7px_#fbf8f1,inset_0_0_0_8px_rgb(180_154_104/0.55),0_26px_44px_-30px_rgb(38_59_82/0.7)] sm:px-14 md:grid md:grid-cols-[auto_1fr] md:items-center md:gap-14">
           <HouseCrest className="mx-auto h-44 w-auto md:h-56" />
           <div className="mt-8 text-center md:mt-0 md:text-left">
             <h2 id="education" className="text-[clamp(2.2rem,1.6rem+2vw,3.25rem)] leading-[1.02] font-medium">
@@ -97,6 +100,7 @@ export default function Academy() {
               {education.status}, since {education.since}
             </p>
           </div>
+          <GoldenRose id="academy" className="top-4 right-4" />
         </Reveal>
       </section>
 

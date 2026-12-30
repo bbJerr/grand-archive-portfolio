@@ -12,4 +12,9 @@ export const authorsNotes = {
   ],
   closing: 'Thank you for reading this far.',
   signature: 'Jerra',
+  /** Added once all six golden roses have been found. */
+  lastPage: {
+    title: 'The Last Page',
+    text: 'All six golden roses. The estate has no secrets left, and the guardian slept through most of it.',
+  },
 }

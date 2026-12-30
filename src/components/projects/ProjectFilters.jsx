@@ -1,9 +1,21 @@
 import { Search } from 'lucide-react'
+import { useState } from 'react'
+import { useLocation } from 'react-router'
 import { shelves } from '../../data/projects'
 
 const OPTIONS = [{ id: '', name: 'All' }, ...shelves]
 
 export default function ProjectFilters({ shelf, query, onShelf, onQuery }) {
+  // The box keeps its own text, since the address can lag behind fast typing.
+  // It follows the address again whenever something other than typing changes it.
+  const { key, state } = useLocation()
+  const [text, setText] = useState(query)
+  const [seen, setSeen] = useState(key)
+  if (key !== seen) {
+    setSeen(key)
+    if (!state?.typing) setText(query)
+  }
+
   return (
     <div role="search" aria-label="Projects" className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
       <fieldset>
@@ -33,8 +45,11 @@ export default function ProjectFilters({ shelf, query, onShelf, onQuery }) {
           <Search aria-hidden="true" className="absolute top-1/2 left-3.5 size-5 -translate-y-1/2 text-mocha" />
           <input
             type="search"
-            value={query}
-            onChange={(event) => onQuery(event.target.value)}
+            value={text}
+            onChange={(event) => {
+              setText(event.target.value)
+              onQuery(event.target.value)
+            }}
             className="h-12 w-full border border-mocha bg-vellum pr-3 pl-11 font-label"
           />
         </span>

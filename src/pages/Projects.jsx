@@ -27,7 +27,7 @@ export default function Projects() {
   const found = search(projects)
   const minorFound = search(minorWorks)
 
-  const update = (key, value) =>
+  const update = (key, value, state) =>
     setParams(
       (current) => {
         const next = new URLSearchParams(current)
@@ -35,7 +35,7 @@ export default function Projects() {
         else next.delete(key)
         return next
       },
-      { replace: true, preventScrollReset: true },
+      { replace: true, preventScrollReset: true, state },
     )
 
   return (
@@ -56,7 +56,7 @@ export default function Projects() {
             shelf={shelf}
             query={query}
             onShelf={(value) => update('shelf', value)}
-            onQuery={(value) => update('q', value)}
+            onQuery={(value) => update('q', value, { typing: true })}
           />
           <p role="status" className="mt-6 mb-6 font-label text-mocha">
             {found.length === 1 ? '1 volume' : `${found.length} volumes`}

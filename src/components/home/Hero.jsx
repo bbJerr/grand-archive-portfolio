@@ -1,6 +1,7 @@
 import { ArrowDown } from 'lucide-react'
 import * as m from 'motion/react-client'
 import ButtonLink from '../common/ButtonLink'
+import Perch from '../secrets/Perch'
 import EstateScene from './EstateScene'
 
 const rise = (delay) => ({
@@ -57,6 +58,8 @@ export default function Hero() {
           </m.div>
         </div>
       </div>
+
+      <Perch name="terrace" className="terrace-rail right-[17%] portrait:hidden" />
 
       <a
         href="#introduction"

@@ -3,10 +3,12 @@ import { Link } from 'react-router'
 import { rooms, site, socials } from '../../data/site'
 import HouseCrest from '../common/HouseCrest'
 import SocialIcon from '../common/SocialIcon'
+import Perch from '../secrets/Perch'
 
 export default function Footer({ onCrestPress }) {
   return (
-    <footer className="on-navy bg-navy text-ivory">
+    <footer className="on-navy relative bg-navy text-ivory">
+      <Perch name="footer" className="top-0 left-[30%] md:left-[14%]" />
       <div className="h-1.5 border-y border-gold/70" />
       <div className="mx-auto grid max-w-6xl gap-12 px-6 py-16 lg:grid-cols-[1fr_1.4fr] lg:items-center md:px-10">
         <div className="flex items-center gap-7">

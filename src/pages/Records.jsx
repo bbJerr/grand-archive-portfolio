@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import ButtonLink from '../components/common/ButtonLink'
 import FloralDivider from '../components/common/FloralDivider'
 import HouseCrest from '../components/common/HouseCrest'
+import GoldenRose from '../components/secrets/GoldenRose'
 import { education } from '../data/education'
 import { experience } from '../data/experience'
 import { resume } from '../data/resume'
@@ -132,6 +133,7 @@ export default function Records() {
             See skills and education in the Academy
           </Link>
         </section>
+        <GoldenRose id="records" className="right-5 bottom-5" />
       </div>
     </div>
   )

@@ -4,6 +4,8 @@ import FloralDivider from '../components/common/FloralDivider'
 import PortraitFrame from '../components/common/PortraitFrame'
 import Reveal from '../components/common/Reveal'
 import SectionHeading from '../components/common/SectionHeading'
+import GoldenRose from '../components/secrets/GoldenRose'
+import Perch from '../components/secrets/Perch'
 import { education } from '../data/education'
 import { chapters } from '../data/journey'
 import { usePageMeta } from '../hooks/usePageMeta'
@@ -56,6 +58,9 @@ export default function About() {
         </div>
         <div className="relative h-3 bg-[linear-gradient(#e3cd9a,#a38853)]" />
       </header>
+      <div className="relative">
+        <Perch name="rail" className="right-[6%] -top-2.5" />
+      </div>
 
       <div className="mx-auto max-w-5xl px-6 pt-16 pb-10 md:px-10 md:pt-24">
         <Reveal>
@@ -84,11 +89,12 @@ export default function About() {
         </Reveal>
       </div>
 
-      <figure className="bg-[#dfcdca] px-6 py-16 text-center md:py-24">
+      <figure className="relative bg-[#dfcdca] px-6 py-16 text-center md:py-24">
         <FloralDivider className="mx-auto" />
         <p className="mx-auto mt-8 max-w-4xl font-display text-[clamp(2.1rem,1.5rem+2.6vw,3.75rem)] leading-[1.12] font-medium text-balance italic">
           Turning ideas into thoughtful digital experiences, one creation at a time.
         </p>
+        <GoldenRose id="about" className="bottom-4 left-[9%]" />
       </figure>
 
       <div className="mx-auto max-w-5xl px-6 py-14 md:px-10 md:py-20">

@@ -1,6 +1,10 @@
 import { X } from 'lucide-react'
 import roseSpray from '../../assets/images/rose-spray.svg'
 import { authorsNotes } from '../../data/authorsNotes'
+import { useRoses } from '../../hooks/useRoses'
+import { roseNotes } from '../../data/secrets'
+import Guardian from '../secrets/Guardian'
+import RoseMark from '../secrets/RoseMark'
 
 const PETALS = [
   { '--x': '12%', '--size': '16px', '--duration': '11s', '--delay': '0s' },
@@ -12,7 +16,9 @@ const PETALS = [
 
 /** The easter egg: a loose leaf, opened through `ref.current.showModal()`. */
 export default function AuthorsNotes({ ref }) {
-  const { greeting, paragraphs, trivia, closing, signature } = authorsNotes
+  const { greeting, paragraphs, trivia, closing, signature, lastPage } = authorsNotes
+  const { found } = useRoses()
+  const roses = Object.keys(roseNotes)
   return (
     <dialog
       ref={ref}
@@ -54,6 +60,18 @@ export default function AuthorsNotes({ ref }) {
         <p className="mt-2 font-display text-4xl italic">{signature}</p>
         <img src={roseSpray} alt="" loading="lazy" className="pointer-events-none absolute right-7 bottom-7 w-28 sm:right-10 sm:bottom-9 sm:w-40" />
       </article>
+      {found.length === roses.length && (
+        <article className="notes-leaf relative mx-auto mt-6 max-w-xl bg-vellum px-7 pt-10 pb-12 text-center shadow-[inset_0_0_0_9px_#fbf8f1,inset_0_0_0_10px_#b49a68,0_30px_60px_-20px_rgb(10_18_28/0.8)] sm:px-14">
+          <h2 className="text-4xl leading-none font-medium italic">{lastPage.title}</h2>
+          <Guardian asleep className="mx-auto mt-4 w-56" />
+          <p className="flex justify-center gap-3" aria-hidden="true">
+            {roses.map((id) => (
+              <RoseMark key={id} found className="size-7" />
+            ))}
+          </p>
+          <p className="mt-5">{lastPage.text}</p>
+        </article>
+      )}
     </dialog>
   )
 }

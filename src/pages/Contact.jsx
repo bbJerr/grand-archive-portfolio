@@ -4,6 +4,7 @@ import letters from '../assets/images/letters.svg'
 import quill from '../assets/images/quill.svg'
 import SocialIcon from '../components/common/SocialIcon'
 import ContactForm from '../components/forms/ContactForm'
+import GoldenRose from '../components/secrets/GoldenRose'
 import { site, socials } from '../data/site'
 import { usePageMeta } from '../hooks/usePageMeta'
 
@@ -52,6 +53,7 @@ export default function Contact() {
             </li>
           ))}
         </ul>
+        <GoldenRose id="contact" className="bottom-5 left-5" />
       </div>
     </div>
   )
