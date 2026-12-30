@@ -1,6 +1,9 @@
 import { MotionConfig } from 'motion/react'
 import { useEffect, useRef } from 'react'
 import { Outlet, ScrollRestoration, useLocation } from 'react-router'
+import { useCrestSecret } from '../../hooks/useCrestSecret'
+import AuthorsNotes from './AuthorsNotes'
+import BackToTop from './BackToTop'
 import Footer from './Footer'
 import Navbar from './Navbar'
 import PageTransition from './PageTransition'
@@ -9,6 +12,8 @@ export default function Layout() {
   const { pathname } = useLocation()
   const main = useRef(null)
   const lastPath = useRef(pathname)
+  const notes = useRef(null)
+  const pressCrest = useCrestSecret(() => notes.current.showModal())
 
   // Move focus to the new page so keyboard and screen reader users follow along.
   useEffect(() => {
@@ -25,13 +30,15 @@ export default function Layout() {
       >
         Skip to content
       </a>
-      <Navbar />
+      <Navbar onCrestPress={pressCrest} />
       <main id="main" ref={main} tabIndex={-1}>
         <PageTransition key={pathname}>
           <Outlet />
         </PageTransition>
+        <BackToTop />
       </main>
-      <Footer />
+      <Footer onCrestPress={pressCrest} />
+      <AuthorsNotes ref={notes} />
       <ScrollRestoration />
     </MotionConfig>
   )

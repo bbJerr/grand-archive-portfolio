@@ -1,4 +1,4 @@
-import { useScroll, useTransform } from 'motion/react'
+import { useReducedMotion, useScroll, useTransform } from 'motion/react'
 import * as m from 'motion/react-client'
 import bough from '../../assets/images/rose-bough.svg'
 import palaceTall from '../../assets/images/estate-palace-tall.svg'
@@ -43,14 +43,15 @@ const MOTES = [
 ]
 
 export default function EstateScene() {
+  const calm = useReducedMotion()
   const { scrollY } = useScroll()
   const skyY = useTransform(scrollY, [0, 900], [0, 130])
   const palaceY = useTransform(scrollY, [0, 900], [0, 60])
 
   return (
     <div aria-hidden="true" className="absolute inset-x-0 top-20 bottom-0 overflow-hidden">
-      <Layer wide={skyWide} tall={skyTall} y={skyY} />
-      <Layer wide={palaceWide} tall={palaceTall} y={palaceY} />
+      <Layer wide={skyWide} tall={skyTall} y={calm ? 0 : skyY} />
+      <Layer wide={palaceWide} tall={palaceTall} y={calm ? 0 : palaceY} />
       {MOTES.map(([x, y, duration, delay]) => (
         <span
           key={x}

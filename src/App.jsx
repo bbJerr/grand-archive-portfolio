@@ -1,30 +1,40 @@
 import { createBrowserRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
 import Layout from './components/layout/Layout'
-import About from './pages/About'
-import Academy from './pages/Academy'
-import Contact from './pages/Contact'
-import Home from './pages/Home'
+import OpeningScreen from './components/layout/OpeningScreen'
+import Mishap from './pages/Mishap'
 import NotFound from './pages/NotFound'
-import ProjectDetail from './pages/ProjectDetail'
-import Projects from './pages/Projects'
-import Records from './pages/Records'
+
+// Each page is its own download, so visitors only wait for the one they open.
+const pages = {
+  '/': () => import('./pages/Home'),
+  '/projects': () => import('./pages/Projects'),
+  '/projects/:slug': () => import('./pages/ProjectDetail'),
+  '/about': () => import('./pages/About'),
+  '/academy': () => import('./pages/Academy'),
+  '/records': () => import('./pages/Records'),
+  '/contact': () => import('./pages/Contact'),
+}
 
 const router = createBrowserRouter([
   {
     element: <Layout />,
+    errorElement: <Mishap />,
+    hydrateFallbackElement: <OpeningScreen />,
     children: [
-      { index: true, element: <Home /> },
-      { path: '/projects', element: <Projects /> },
-      { path: '/projects/:slug', element: <ProjectDetail /> },
-      { path: '/about', element: <About /> },
-      { path: '/academy', element: <Academy /> },
-      { path: '/records', element: <Records /> },
-      { path: '/contact', element: <Contact /> },
+      ...Object.entries(pages).map(([path, load]) => ({
+        path,
+        lazy: { Component: async () => (await load()).default },
+      })),
       { path: '*', element: <NotFound /> },
     ],
   },
 ])
+
+// Once the first page has settled, fetch the others so navigation feels instant.
+window.addEventListener('load', () => {
+  setTimeout(() => Object.values(pages).forEach((load) => load().catch(() => {})), 2000)
+})
 
 export default function App() {
   return <RouterProvider router={router} />

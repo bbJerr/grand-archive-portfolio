@@ -4,13 +4,15 @@ import { rooms, site, socials } from '../../data/site'
 import HouseCrest from '../common/HouseCrest'
 import SocialIcon from '../common/SocialIcon'
 
-export default function Footer() {
+export default function Footer({ onCrestPress }) {
   return (
     <footer className="on-navy bg-navy text-ivory">
       <div className="h-1.5 border-y border-gold/70" />
       <div className="mx-auto grid max-w-6xl gap-12 px-6 py-16 lg:grid-cols-[1fr_1.4fr] lg:items-center md:px-10">
         <div className="flex items-center gap-7">
-          <HouseCrest title="Crest of House Javier" className="h-40 w-auto shrink-0" />
+          <button type="button" onClick={onCrestPress} className="shrink-0 cursor-pointer touch-manipulation">
+            <HouseCrest title="Crest of House Javier" className="h-40 w-auto" />
+          </button>
           <p className="max-w-64 sm:max-w-sm lg:max-w-64 font-display text-[1.7rem] leading-snug text-gilt italic">
             May your visit to the archives be a pleasant one.
           </p>

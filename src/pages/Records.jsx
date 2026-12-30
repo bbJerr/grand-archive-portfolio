@@ -15,7 +15,7 @@ const inline =
 function Entry({ entry }) {
   const { role, kind, date, points = [], slug, repo } = entry
   return (
-    <li className="grid gap-x-10 gap-y-1 border-t border-gold/50 py-7 first:border-0 md:grid-cols-[1fr_10.5rem]">
+    <li className="grid gap-x-10 gap-y-1 border-t border-gold/50 py-7 first:border-0 md:grid-cols-[1fr_auto]">
       <div>
         <h3 className="text-[1.7rem] leading-tight font-semibold">{role}</h3>
         <p className="font-label text-mocha">{kind}</p>

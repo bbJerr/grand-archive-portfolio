@@ -4,7 +4,7 @@ import { Link, NavLink } from 'react-router'
 import { rooms } from '../../data/site'
 import HouseCrest from '../common/HouseCrest'
 
-export default function Navbar() {
+export default function Navbar({ onCrestPress }) {
   const menu = useRef(null)
 
   // The menu only exists below the xl breakpoint; close it if the window grows.
@@ -18,7 +18,7 @@ export default function Navbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-40 border-b border-gold/60 bg-ivory">
       <div className="mx-auto flex h-20 max-w-[90rem] items-center justify-between px-5 md:px-10">
-        <Link to="/" className="flex items-center gap-3">
+        <Link to="/" onClick={onCrestPress} className="flex touch-manipulation items-center gap-3">
           <HouseCrest simple className="h-13 w-auto" />
           <span className="font-display text-2xl leading-none font-semibold">House Javier</span>
         </Link>

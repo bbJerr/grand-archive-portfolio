@@ -3,8 +3,8 @@ import FloralDivider from '../components/common/FloralDivider'
 import HouseCrest from '../components/common/HouseCrest'
 import { usePageMeta } from '../hooks/usePageMeta'
 
-/** A quiet antechamber: used for rooms still being prepared and for lost visitors. */
-export default function Room({ name, plain, message }) {
+/** A quiet antechamber for lost visitors and pages that fail to open. */
+export default function Room({ name, plain, message, action }) {
   usePageMeta(plain ? `${name} / ${plain}` : name)
 
   return (
@@ -16,7 +16,7 @@ export default function Room({ name, plain, message }) {
       </h1>
       <FloralDivider className="my-7" />
       <p className="mb-9 max-w-md text-mocha">{message}</p>
-      <ButtonLink to="/">Return to the Grand Hall</ButtonLink>
+      {action ?? <ButtonLink to="/">Return to the Grand Hall</ButtonLink>}
     </section>
   )
 }
